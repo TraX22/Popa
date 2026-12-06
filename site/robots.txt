@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://trax22.github.io/Popa/sitemap.xml

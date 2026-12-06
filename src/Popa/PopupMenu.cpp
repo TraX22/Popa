@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <cwctype>
+#include <optional>
 
 namespace popa {
 
@@ -34,6 +35,115 @@ int DpiAt(POINT point)
         return 96;
     return static_cast<int>(dpiX);
 }
+
+// --- Closing the menu when Popa cannot be the foreground program -------------
+//
+// A popup menu closes on an outside click only while its owner window is
+// in the foreground. Windows refuses SetForegroundWindow in some cases, and
+// one of them cannot be worked around: when the Start menu or Search is in
+// front. The menu still opens there, but it would stay open whatever the
+// user clicked. While that happens, OutsideWatch looks for the two signs
+// that the user moved on, and cancels the menu itself.
+
+// The menu's owner while an OutsideWatch is active. The callbacks below are
+// plain functions with no "context" parameter, so they reach it through
+// this variable. Everything here runs on the user interface thread.
+HWND g_watchedOwner = nullptr;
+
+// When a mouse button last went down on the menu (GetTickCount64 time).
+ULONGLONG g_lastPressOnMenu = 0;
+
+// How long a foreground change is ignored after such a press, see
+// WatchForegroundProc.
+constexpr ULONGLONG kPressGraceMs = 1000;
+
+// WM_CANCELMODE is what Windows itself sends to cancel a menu.
+void CancelWatchedMenu()
+{
+    if (g_watchedOwner)
+        PostMessageW(g_watchedOwner, WM_CANCELMODE, 0, 0);
+}
+
+// True for a menu window of this process (the menu or one of its submenus).
+// "#32768" is the window class Windows uses for every menu.
+bool IsOwnMenuWindow(HWND window)
+{
+    wchar_t className[16]{};
+    GetClassNameW(window, className, ARRAYSIZE(className));
+    if (wcscmp(className, L"#32768") != 0)
+        return false;
+    DWORD processId = 0;
+    GetWindowThreadProcessId(window, &processId);
+    return processId == GetCurrentProcessId();
+}
+
+// Low-level mouse hook: sees every mouse event before any program does.
+// A button pressed anywhere but on the menu cancels the menu. The event is
+// passed on, so the click still does its normal job where it landed.
+LRESULT CALLBACK WatchMouseProc(int code, WPARAM wParam, LPARAM lParam)
+{
+    if (code == HC_ACTION) {
+        const bool buttonDown = wParam == WM_LBUTTONDOWN || wParam == WM_RBUTTONDOWN || wParam == WM_MBUTTONDOWN
+                                || wParam == WM_XBUTTONDOWN;
+        if (buttonDown) {
+            const auto& mouse = *reinterpret_cast<const MSLLHOOKSTRUCT*>(lParam);
+            if (IsOwnMenuWindow(WindowFromPoint(mouse.pt)))
+                g_lastPressOnMenu = GetTickCount64();
+            else
+                CancelWatchedMenu();
+        }
+    }
+    return CallNextHookEx(nullptr, code, wParam, lParam);
+}
+
+// Called when another program's window comes to the foreground, for
+// example when Esc closes the Start menu or the user presses Alt+Tab.
+//
+// One foreground change must not cancel the menu: the one the user causes
+// by clicking on the menu. For the Start menu that is a click outside, so
+// it closes and the program behind it comes forward, a moment after the
+// click. Cancelling then would close a submenu the click just opened.
+void CALLBACK WatchForegroundProc(HWINEVENTHOOK, DWORD, HWND, LONG, LONG, DWORD, DWORD)
+{
+    if (GetTickCount64() - g_lastPressOnMenu < kPressGraceMs)
+        return;
+    CancelWatchedMenu();
+}
+
+// Installs both watchers in its constructor and removes them in its
+// destructor, so they exist exactly as long as the object (the C++ idiom
+// called RAII). Their callbacks arrive through the message loop that
+// TrackPopupMenuEx runs, on this same thread.
+class OutsideWatch {
+public:
+    explicit OutsideWatch(HWND owner)
+    {
+        g_watchedOwner = owner;
+        g_lastPressOnMenu = 0;
+        mouseHook_ = SetWindowsHookExW(WH_MOUSE_LL, &WatchMouseProc, GetModuleHandleW(nullptr), 0);
+        // WINEVENT_OUTOFCONTEXT: call us in this process instead of loading
+        // a DLL into the others. WINEVENT_SKIPOWNPROCESS: ignore our windows.
+        foregroundHook_ = SetWinEventHook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, nullptr,
+                                          &WatchForegroundProc, 0, 0,
+                                          WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS);
+    }
+
+    ~OutsideWatch()
+    {
+        if (mouseHook_)
+            UnhookWindowsHookEx(mouseHook_);
+        if (foregroundHook_)
+            UnhookWinEvent(foregroundHook_);
+        g_watchedOwner = nullptr;
+    }
+
+    OutsideWatch(const OutsideWatch&) = delete;
+    OutsideWatch& operator=(const OutsideWatch&) = delete;
+
+private:
+    HHOOK mouseHook_ = nullptr;
+    HWINEVENTHOOK foregroundHook_ = nullptr;
+};
 
 } // namespace
 
@@ -91,8 +201,14 @@ const MenuItem* PopupMenu::Show(HWND owner, const std::vector<MenuItem>& items, 
     SetMenuInfo(root, &info);
 
     // Same foreground rule as the tray menu: without it the menu would not
-    // close when the user clicks somewhere else (see Tray.cpp).
+    // close when the user clicks somewhere else (see Tray.cpp). The return
+    // value of SetForegroundWindow is not reliable, so the result is checked
+    // by asking who is in the foreground. If Windows said no, OutsideWatch
+    // closes the menu instead; std::optional leaves it empty otherwise.
     SetForegroundWindow(owner);
+    std::optional<OutsideWatch> watch;
+    if (GetForegroundWindow() != owner)
+        watch.emplace(owner);
 
     // TrackPopupMenuEx runs its own message loop and returns when the menu
     // closes. TPM_RETURNCMD makes it return the chosen command ID (0 for
@@ -102,6 +218,7 @@ const MenuItem* PopupMenu::Show(HWND owner, const std::vector<MenuItem>& items, 
     const UINT flags = TPM_RETURNCMD | TPM_LEFTALIGN | TPM_TOPALIGN | TPM_RIGHTBUTTON;
     const auto command = static_cast<size_t>(TrackPopupMenuEx(root, flags, at.x, at.y, owner, nullptr));
     open_ = false;
+    watch.reset();
     PostMessageW(owner, WM_NULL, 0, 0);
 
     // Destroying the root menu also destroys every submenu attached to it.

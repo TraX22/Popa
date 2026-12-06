@@ -1,0 +1,23 @@
+# Popa
+
+> Popa is a small, portable and private app launcher for Windows 11. Press Win+Z and a popup menu with your programs, folders, documents and websites opens where the mouse pointer is. It is free and open source (MIT), a single 0.6 MB file with no installer and no telemetry, and a successor to Quick Cliq, whose menu it can import.
+
+Popa only shows what the user adds to its menu; it never scans the disk or lists installed programs. The menu and the options are two JSON files kept next to Popa.exe. The only network request Popa makes is an update check against the GitHub releases of its own repository. The interface is in English and Spanish.
+
+Popa is an independent project, not affiliated with Quick Cliq or its author.
+
+## Website
+
+- [Home page](https://trax22.github.io/Popa/): what Popa does, how to use it, privacy, download and first run
+- [Página en español](https://trax22.github.io/Popa/es/): the same page in Spanish
+
+## Documentation
+
+- [README](https://raw.githubusercontent.com/TraX22/Popa/main/README.md): full documentation: usage, editor, configuration files, privacy and network, known limitations, building from source
+- [README en español](https://raw.githubusercontent.com/TraX22/Popa/main/README.es.md): the same documentation in Spanish
+- [Design document](https://raw.githubusercontent.com/TraX22/Popa/main/docs/2026-10-06-popa-design.md): how the program is structured and why
+
+## Download
+
+- [Latest release](https://github.com/TraX22/Popa/releases/latest): Popa.exe, its SHA-256 fingerprint and the release notes
+- [Source code](https://github.com/TraX22/Popa): C++ with the plain Windows API, MIT license

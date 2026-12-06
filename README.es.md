@@ -14,7 +14,7 @@ menú que ya no se mantiene: la misma idea (tus programas en un menú
 emergente, a una tecla de distancia) rehecha desde cero para Windows 11.
 Puede importar tu menú de Quick Cliq.
 
-[Read in English](README.md)
+[Sitio web](https://trax22.github.io/Popa/es/) · [Read in English](README.md)
 
 - **Un solo archivo, sin instalación.** `Popa.exe` pesa unos 0,6 MB y no
   necesita ningún runtime. La configuración vive a su lado.

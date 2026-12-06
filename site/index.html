@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popa: a free Quick Cliq alternative for Windows 11</title>
+<meta name="description" content="Popa is a free, open source app launcher for Windows 11. Press Win+Z to open a popup menu of your programs and folders. One 0.6 MB file, no telemetry.">
+<link rel="canonical" href="https://trax22.github.io/Popa/">
+<link rel="alternate" hreflang="en" href="https://trax22.github.io/Popa/">
+<link rel="alternate" hreflang="es" href="https://trax22.github.io/Popa/es/">
+<link rel="alternate" hreflang="x-default" href="https://trax22.github.io/Popa/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="theme-color" content="#0f122a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Popa">
+<meta property="og:title" content="Popa: your programs, one keystroke away">
+<meta property="og:description" content="A small, portable and private app launcher for Windows 11. Press Win+Z and a popup menu with your programs opens at the mouse pointer.">
+<meta property="og:url" content="https://trax22.github.io/Popa/">
+<meta property="og:image" content="https://trax22.github.io/Popa/assets/banner.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Popa's popup menu next to the Win+Z keys">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Popa",
+  "description": "A small, portable and private app launcher for Windows 11. Press Win+Z and a popup menu with your programs, folders, documents and websites opens at the mouse pointer.",
+  "url": "https://trax22.github.io/Popa/",
+  "image": "https://trax22.github.io/Popa/assets/banner.png",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 11",
+  "fileSize": "0.6 MB",
+  "inLanguage": ["en", "es"],
+  "license": "https://github.com/TraX22/Popa/blob/main/LICENSE",
+  "isAccessibleForFree": true,
+  "downloadUrl": "https://github.com/TraX22/Popa/releases/latest/download/Popa.exe",
+  "codeRepository": "https://github.com/TraX22/Popa",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#what">Skip to content</a>
+
+<div class="stage" data-stage data-would="Popa would open “{name}” now.">
+  <header class="wrap topbar">
+    <a class="brand" href="./"><img src="assets/icon-192.png" width="36" height="36" alt="">Popa</a>
+    <nav aria-label="Site">
+      <a class="optional" href="#download">Download</a>
+      <a href="https://github.com/TraX22/Popa">GitHub</a>
+      <a href="es/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </header>
+
+  <div class="wrap hero">
+    <h1>Your programs in a popup menu, one keystroke away</h1>
+    <p class="lead">Popa is a small, portable app launcher for Windows 11. Press <kbd>Win</kbd> + <kbd>Z</kbd> and a menu with your programs, folders, documents and websites opens where the mouse pointer is.</p>
+    <div class="actions">
+      <a class="download" href="https://github.com/TraX22/Popa/releases/latest/download/Popa.exe">Download Popa.exe</a>
+      <a href="https://github.com/TraX22/Popa">Read the source on GitHub</a>
+    </div>
+    <p class="fineprint">0.6 MB, free and open source. There is no installer: put the file in any folder and run it.</p>
+    <button class="try" type="button" data-open>Try it here: click anywhere on this background, or press <kbd>Z</kbd>.</button>
+    <p class="status" data-status role="status"></p>
+  </div>
+
+  <ul class="menu" role="menu" aria-label="Demo of Popa's menu" data-menu>
+    <li role="none"><button type="button" role="menuitem" tabindex="-1"><span class="tile" style="--tile:#3b82f6"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><ellipse cx="8" cy="8" rx="2.6" ry="6"/><path d="M2 8h12"/></svg></span>Browser</button></li>
+    <li role="none"><button type="button" role="menuitem" tabindex="-1"><span class="tile" style="--tile:#10b981"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5c-1.5 0-2 .7-2 2v1.7c0 .9-.5 1.5-1.5 1.8 1 .3 1.5.9 1.5 1.8v1.7c0 1.3.5 2 2 2M10 2.5c1.5 0 2 .7 2 2v1.7c0 .9.5 1.5 1.5 1.8-1 .3-1.5.9-1.5 1.8v1.7c0 1.3-.5 2-2 2"/></svg></span>Code editor</button></li>
+    <li role="none"><button type="button" role="menuitem" tabindex="-1"><span class="tile" style="--tile:#f59e0b"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3" width="11" height="10" rx="1.5"/><circle cx="6" cy="6.5" r="1"/><path d="M3 12l3.5-3.5L9 11l2-2 2.5 2.5"/></svg></span>Photos</button></li>
+    <li role="separator"></li>
+    <li role="none" class="has-sub"><button type="button" role="menuitem" tabindex="-1" aria-haspopup="true" aria-expanded="false"><span class="tile" style="--tile:#ef4444"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 4.5h6.8a3.1 3.1 0 0 1 3 2.4l.5 2.6a1.7 1.7 0 0 1-3 1.4L11 10H5l-.9.9a1.7 1.7 0 0 1-3-1.4l.5-2.6a3.1 3.1 0 0 1 3-2.4z"/><path d="M5.2 6.3v2M4.2 7.3h2M10.8 7.3h.01"/></svg></span>Games</button>
+      <ul class="menu sub" role="menu" aria-label="Games" hidden>
+        <li role="none"><button type="button" role="menuitem" tabindex="-1"><span class="tile" style="--tile:#ef4444"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 4.5h6.8a3.1 3.1 0 0 1 3 2.4l.5 2.6a1.7 1.7 0 0 1-3 1.4L11 10H5l-.9.9a1.7 1.7 0 0 1-3-1.4l.5-2.6a3.1 3.1 0 0 1 3-2.4z"/><path d="M5.2 6.3v2M4.2 7.3h2M10.8 7.3h.01"/></svg></span>Chess</button></li>
+        <li role="none"><button type="button" role="menuitem" tabindex="-1"><span class="tile" style="--tile:#ef4444"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 4.5h6.8a3.1 3.1 0 0 1 3 2.4l.5 2.6a1.7 1.7 0 0 1-3 1.4L11 10H5l-.9.9a1.7 1.7 0 0 1-3-1.4l.5-2.6a3.1 3.1 0 0 1 3-2.4z"/><path d="M5.2 6.3v2M4.2 7.3h2M10.8 7.3h.01"/></svg></span>Solitaire</button></li>
+      </ul>
+    </li>
+    <li role="none" class="has-sub"><button type="button" role="menuitem" tabindex="-1" aria-haspopup="true" aria-expanded="false"><span class="tile" style="--tile:#eab308"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5c0-.6.4-1 1-1h3l1.5 1.5H13c.6 0 1 .4 1 1v6c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1z"/></svg></span>Projects</button>
+      <ul class="menu sub" role="menu" aria-label="Projects" hidden>
+        <li role="none"><button type="button" role="menuitem" tabindex="-1"><span class="tile" style="--tile:#eab308"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5c0-.6.4-1 1-1h3l1.5 1.5H13c.6 0 1 .4 1 1v6c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1z"/></svg></span>Website</button></li>
+        <li role="none"><button type="button" role="menuitem" tabindex="-1"><span class="tile" style="--tile:#eab308"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5c0-.6.4-1 1-1h3l1.5 1.5H13c.6 0 1 .4 1 1v6c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1z"/></svg></span>Invoices</button></li>
+        <li role="none"><button type="button" role="menuitem" tabindex="-1"><span class="tile" style="--tile:#eab308"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5c0-.6.4-1 1-1h3l1.5 1.5H13c.6 0 1 .4 1 1v6c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1z"/></svg></span>Holiday photos</button></li>
+      </ul>
+    </li>
+    <li role="none"><button type="button" role="menuitem" tabindex="-1"><span class="tile" style="--tile:#94a3b8"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.9M8 12.3v1.9M1.8 8h1.9M12.3 8h1.9M3.6 3.6L5 5M11 11l1.4 1.4M3.6 12.4L5 11M11 5l1.4-1.4"/></svg></span>Settings</button></li>
+  </ul>
+</div>
+
+<main>
+<section class="section" id="what">
+  <div class="wrap">
+    <h2>A launcher that only knows what you tell it</h2>
+    <div>
+      <p>Popa is one program file and a menu you build yourself. It never scans your disk or lists installed programs. You add the things you open every day, group them in submenus, and from then on they are one keystroke away, wherever the mouse happens to be.</p>
+      <ul>
+        <li><strong>One file.</strong> <code>Popa.exe</code> is about 0.6 MB and needs no runtime. Its configuration lives next to it, so the whole thing fits on a USB stick.</li>
+        <li><strong>Looks like Windows 11.</strong> A native menu with rounded corners, icons from 16 to 48 px, light and dark themes, sharp on high-DPI screens.</li>
+        <li><strong>Private.</strong> No telemetry and no statistics. The only connection Popa makes is the <a href="#privacy">update check</a>.</li>
+        <li><strong>Open source.</strong> MIT licensed, written in C++ with the plain Windows API. The code is commented so you can use it to learn C++ and Win32.</li>
+        <li><strong>English and Spanish.</strong> Popa follows the language of Windows, or you pick one in Options.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="use">
+  <div class="wrap">
+    <h2>How you use it</h2>
+    <div>
+      <p>Popa sits next to the clock as a tray icon. Everything starts from the hotkey or from that icon.</p>
+      <table class="keys">
+        <tbody>
+          <tr><th scope="row"><kbd>Win</kbd> + <kbd>Z</kbd></th><td>Opens the menu at the mouse pointer. You can change the hotkey.</td></tr>
+          <tr><th scope="row">Click the tray icon</th><td>Opens the menu.</td></tr>
+          <tr><th scope="row">Double-click the tray icon</th><td>Opens the editor.</td></tr>
+          <tr><th scope="row">Right-click the tray icon</th><td>Editor, Options, Check for updates, turn the hotkey on or off, Exit.</td></tr>
+        </tbody>
+      </table>
+      <p>Inside the menu you can use the mouse or the keyboard: arrows, Enter, Esc, and the first letter of an entry to jump to it.</p>
+
+      <h3>Building your menu</h3>
+      <p>The editor shows the menu as a tree. Drag files, folders or shortcuts onto it from Explorer or the desktop, and drag entries around to reorder them or drop them into a submenu. Each entry has a name, a command line and an icon, which can come from any <code>.exe</code>, <code>.dll</code>, <code>.ico</code> or <code>.png</code>. A Test button runs the entry on the spot, and entries whose program is missing turn red. Changes are saved as you make them.</p>
+
+      <h3>The menu is a file you can read</h3>
+      <p>Popa keeps <code>menu.json</code> and <code>settings.json</code> next to <code>Popa.exe</code>, indented so you can edit them by hand or keep them in a backup. If that folder is not writable, for example inside <code>Program Files</code>, they go to <code>%APPDATA%\Popa</code>.</p>
+<pre><code>{
+  "version": 1,
+  "items": [
+    { "type": "item", "name": "Notepad", "command": "notepad.exe", "icon": null },
+    { "type": "separator" },
+    { "type": "menu", "name": "Tools", "icon": { "path": "shell32.dll", "index": 21 },
+      "items": [
+        { "type": "item", "name": "Calculator", "command": "calc.exe", "icon": null }
+      ] }
+  ]
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="quick-cliq">
+  <div class="wrap">
+    <h2>Coming from Quick Cliq</h2>
+    <div>
+      <p>Quick Cliq put your programs in a popup menu behind a hotkey, and many people still run it even though it is no longer maintained. Popa is the same idea rebuilt from scratch for Windows 11.</p>
+      <p>You do not have to rebuild your menu. In the editor choose <strong>Import configuration…</strong> and pick your Quick Cliq <code>qc_conf.xml</code>. Submenus, separators, commands and icons come across, and the original file is only read, never changed.</p>
+      <p>Popa is a launcher and nothing more. If you relied on other Quick Cliq tools, check the <a href="https://github.com/TraX22/Popa#readme">README</a> for what Popa covers before you switch.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="privacy">
+  <div class="wrap">
+    <h2>What Popa sends over the network</h2>
+    <div>
+      <p>One request, to one address: <code>api.github.com/repos/TraX22/Popa/releases/latest</code>. Popa asks it whether a newer version exists, a few seconds after starting and when you choose <strong>Check for updates</strong>. The request carries a single header, <code>User-Agent: Popa/&lt;version&gt;</code>. You can turn the automatic check off in Options.</p>
+      <p>If you accept an update, Popa downloads the new <code>Popa.exe</code> over HTTPS from GitHub, checks it against the SHA-256 fingerprint GitHub publishes, and replaces itself. Your menu and settings are not touched.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="download">
+  <div class="wrap">
+    <h2>Download and first run</h2>
+    <div>
+      <ol>
+        <li>Download <a href="https://github.com/TraX22/Popa/releases/latest/download/Popa.exe"><code>Popa.exe</code></a> from the latest release.</li>
+        <li>Put it in any folder you like and run it. An icon appears next to the clock.</li>
+        <li>Double-click that icon to open the editor and add your first entries.</li>
+      </ol>
+      <p><strong>Windows may warn you the first time.</strong> Popa is not digitally signed, so SmartScreen shows an “unknown publisher” message; choose <strong>More info</strong>, then <strong>Run anyway</strong>. Some antivirus programs also distrust the keyboard hook Popa needs for <kbd>Win</kbd> + <kbd>Z</kbd>, because Windows 11 reserves that combination and will not hand it over the normal way.</p>
+      <p>You do not have to take that on trust. Every <a href="https://github.com/TraX22/Popa/releases">release</a> lists the SHA-256 fingerprint of <code>Popa.exe</code>, and the full source is on GitHub if you prefer to build it yourself.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="questions">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div>
+      <details>
+        <summary>Is Popa free?</summary>
+        <p>Yes. Popa is free and open source under the MIT license. There is no paid version.</p>
+      </details>
+      <details>
+        <summary>Can I use a hotkey other than Win+Z?</summary>
+        <p>Yes. Change it in Options, where you can also set the icon size, the theme, the language and whether Popa starts with Windows.</p>
+      </details>
+      <details>
+        <summary>Why does the hotkey stop working in some windows?</summary>
+        <p>When a program running as administrator is in the foreground, Windows does not let normal programs see the keyboard. Click the tray icon instead.</p>
+      </details>
+      <details>
+        <summary>What happens if my menu file gets damaged?</summary>
+        <p>Popa keeps a copy as <code>menu.json.bak</code> and starts with an empty menu, so nothing is lost.</p>
+      </details>
+      <details>
+        <summary>Where do I report a bug or ask for a feature?</summary>
+        <p>Open an issue on <a href="https://github.com/TraX22/Popa/issues">GitHub</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Popa is released under the <a href="https://github.com/TraX22/Popa/blob/main/LICENSE">MIT license</a>. It includes <a href="https://github.com/nlohmann/json">nlohmann/json</a>, also MIT.</p>
+    <p>Popa is an independent project, not affiliated with Quick Cliq or its author. The name is only used to describe compatibility.</p>
+    <p><a href="https://github.com/TraX22/Popa">Source code</a> · <a href="https://github.com/TraX22/Popa/releases">Releases</a> · <a href="es/" lang="es" hreflang="es">Español</a></p>
+  </div>
+</footer>
+
+<script src="demo.js" defer></script>
+</body>
+</html>

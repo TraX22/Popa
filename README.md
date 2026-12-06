@@ -126,6 +126,9 @@ itself. Your `menu.json` and `settings.json` are never touched.
 - The hotkey does not work while a program **running as administrator** is
   in the foreground: Windows does not let normal programs see the keyboard
   of elevated ones. Click the tray icon instead.
+- While the **Start menu** is open, Windows keeps the keyboard for it: use
+  the mouse in Popa's menu. If the pointer is over the Start panel, the menu
+  opens behind it.
 - The editor uses the light theme; with dark mode only its title bar is dark.
 
 ## Building

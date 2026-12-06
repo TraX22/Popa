@@ -110,6 +110,9 @@ reemplaza a sí mismo. Tus `menu.json` y `settings.json` no se tocan.
 - El atajo no funciona mientras haya en primer plano un programa
   **ejecutado como administrador**: Windows no deja que los programas
   normales vean el teclado de los elevados. Usá el icono de la bandeja.
+- Mientras el **menú Inicio** está abierto, Windows le deja el teclado a él:
+  usá el mouse en el menú de Popa. Si el puntero está sobre el panel de
+  Inicio, el menú se abre detrás.
 - El editor usa el tema claro; con el modo oscuro solo se oscurece su barra
   de título.
 

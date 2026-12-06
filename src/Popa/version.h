@@ -6,7 +6,7 @@
 
 #define POPA_VERSION_MAJOR 1
 #define POPA_VERSION_MINOR 0
-#define POPA_VERSION_PATCH 0
+#define POPA_VERSION_PATCH 1
 
 // Turns a macro's value into a string literal: POPA_STR(0) -> "0".
 // Two levels are needed so the macro is expanded before being quoted.

@@ -1,0 +1,522 @@
+/* Popa website. Colors and shapes come from the app icon and banner
+   (tools/make_icon.py, tools/make_banner.py). Fonts are the ones Windows 11
+   already has, so the page makes no third-party requests. */
+
+:root {
+    --navy: #0f122a;
+    --indigo-deep: #181440;
+    --indigo: #4f46e5;
+    --indigo-soft: #818cf8;
+    --teal: #06b6d4;
+    --text: #ffffff;
+    --text-soft: #c7d2fe;
+    --text-body: #dfe4fb;
+    --line: rgba(199, 210, 254, 0.18);
+    --menu: #2c2c2c;
+    --menu-border: #46464a;
+    --menu-highlight: #404046;
+    --menu-text: #f0f0f0;
+    --menu-separator: #4b4b50;
+    --page: 1120px;
+    --font-text: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-code: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+    color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--navy);
+    color: var(--text-body);
+    font-family: var(--font-text);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--text);
+    text-decoration-color: var(--indigo-soft);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    text-decoration-color: var(--teal);
+    text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.wrap {
+    width: min(100% - 2.5rem, var(--page));
+    margin-inline: auto;
+}
+
+.skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    padding: 0.5rem 0.9rem;
+    background: var(--text);
+    color: var(--navy);
+    border-radius: 6px;
+    z-index: 10;
+}
+
+.skip:focus {
+    top: 1rem;
+}
+
+/* --- Stage: header + hero + the menu demo ------------------------------- */
+
+.stage {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(60rem 34rem at 8% -10%, rgba(79, 70, 229, 0.55), transparent 62%),
+        radial-gradient(46rem 30rem at 100% 105%, rgba(6, 182, 212, 0.38), transparent 60%),
+        linear-gradient(180deg, var(--navy), var(--indigo-deep));
+    cursor: default;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.25rem;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.brand img {
+    width: 36px;
+    height: 36px;
+}
+
+.topbar nav {
+    display: flex;
+    gap: 1.4rem;
+    font-size: 0.95rem;
+}
+
+.topbar nav a {
+    color: var(--text-soft);
+    text-decoration: none;
+}
+
+.topbar nav a:hover {
+    color: var(--text);
+    text-decoration: underline;
+}
+
+.hero {
+    padding-block: 3.5rem 22rem;
+}
+
+.hero h1 {
+    max-width: 15ch;
+    margin: 0 0 1.25rem;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: clamp(2.3rem, 1.2rem + 4.6vw, 4rem);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.hero .lead {
+    max-width: 34rem;
+    margin: 0 0 2rem;
+    color: var(--text-soft);
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+}
+
+.download {
+    display: inline-block;
+    padding: 0.85rem 1.5rem;
+    background: var(--text);
+    color: var(--navy);
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 5px 0 rgba(10, 12, 30, 0.9);
+}
+
+.download:hover {
+    background: #e0e7ff;
+}
+
+.download:active {
+    translate: 0 3px;
+    box-shadow: 0 2px 0 rgba(10, 12, 30, 0.9);
+}
+
+.fineprint {
+    max-width: 34rem;
+    margin: 1.1rem 0 0;
+    color: var(--text-soft);
+    font-size: 0.92rem;
+}
+
+.try {
+    margin-top: 2.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-soft);
+    font: inherit;
+    font-size: 0.95rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.try:hover {
+    color: var(--text);
+}
+
+.status {
+    min-height: 1.6em;
+    margin: 0.5rem 0 0;
+    color: var(--text);
+    font-size: 0.95rem;
+}
+
+kbd {
+    display: inline-block;
+    min-width: 2em;
+    padding: 0.12em 0.5em;
+    background: #312e81;
+    color: var(--text);
+    border: 1px solid var(--indigo-soft);
+    border-radius: 6px;
+    box-shadow: 0 2px 0 #0a0c1e;
+    font-family: var(--font-text);
+    font-size: 0.88em;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* --- The demo menu: a copy of the Windows 11 popup menu Popa shows ------- */
+
+.menu {
+    width: 264px;
+    margin: 0;
+    padding: 5px;
+    list-style: none;
+    background: var(--menu);
+    border: 1px solid var(--menu-border);
+    border-radius: 10px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+    color: var(--menu-text);
+    font-size: 0.94rem;
+    line-height: 1.2;
+}
+
+.menu[hidden] {
+    display: none;
+}
+
+.stage > .menu {
+    position: absolute;
+    left: 50%;
+    bottom: 2.25rem;
+    translate: -50% 0;
+    z-index: 2;
+}
+
+.stage > .menu.placed {
+    bottom: auto;
+    right: auto;
+    translate: none;
+}
+
+.menu.pop {
+    animation: pop 130ms ease-out;
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        scale: 0.96;
+    }
+}
+
+.menu li {
+    position: relative;
+}
+
+.menu [role="menuitem"] {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: 40px;
+    padding: 0 10px 0 8px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: default;
+}
+
+.menu [role="menuitem"]:hover,
+.menu [role="menuitem"]:focus-visible,
+.menu [role="menuitem"][aria-expanded="true"] {
+    background: var(--menu-highlight);
+    outline: none;
+}
+
+.menu [role="separator"] {
+    height: 1px;
+    margin: 5px 10px;
+    background: var(--menu-separator);
+}
+
+.tile {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--tile, #94a3b8);
+}
+
+.tile svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.has-sub > [role="menuitem"]::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin-left: auto;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    rotate: 45deg;
+    opacity: 0.8;
+}
+
+.menu .sub {
+    position: absolute;
+    left: calc(100% - 2px);
+    top: -6px;
+    width: 220px;
+}
+
+.menu .sub.flip {
+    left: auto;
+    right: calc(100% - 2px);
+}
+
+.menu .sub.over {
+    left: 36px;
+    right: auto;
+    top: 34px;
+}
+
+/* --- Content sections ---------------------------------------------------- */
+
+.section {
+    padding-block: 4rem;
+    border-top: 1px solid var(--line);
+}
+
+.section h2 {
+    margin: 0 0 1.25rem;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+.section h3 {
+    margin: 2rem 0 0.4rem;
+    color: var(--text);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.section p,
+.section ul,
+.section ol {
+    max-width: 62ch;
+    margin: 0 0 1rem;
+}
+
+.section li {
+    margin-bottom: 0.45rem;
+}
+
+.section li::marker {
+    color: var(--indigo-soft);
+}
+
+.section strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.keys {
+    width: 100%;
+    max-width: 40rem;
+    margin: 1.5rem 0;
+    border-collapse: collapse;
+}
+
+.keys th,
+.keys td {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+}
+
+.keys th {
+    width: 46%;
+    padding-right: 1rem;
+    color: var(--text);
+}
+
+code {
+    font-family: var(--font-code);
+    font-size: 0.9em;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+pre {
+    max-width: 44rem;
+    margin: 1.5rem 0;
+    padding: 1.1rem 1.25rem;
+    overflow-x: auto;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    line-height: 1.5;
+}
+
+pre code {
+    font-size: 0.86rem;
+    color: var(--text-soft);
+}
+
+details {
+    max-width: 62ch;
+    border-bottom: 1px solid var(--line);
+}
+
+summary {
+    padding: 0.9rem 0;
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+details p {
+    margin: 0 0 1.1rem;
+}
+
+.footer {
+    padding-block: 2.5rem 3.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--text-soft);
+    font-size: 0.92rem;
+}
+
+.footer p {
+    max-width: 70ch;
+    margin: 0 0 0.6rem;
+}
+
+/* --- Wide screens: the menu sits to the right of the headline ----------- */
+
+@media (min-width: 900px) {
+    .hero {
+        padding-block: 5rem 6.5rem;
+    }
+
+    .stage > .menu {
+        left: auto;
+        right: max(5vw, calc((100vw - var(--page)) / 2 + 3rem));
+        top: 12.5rem;
+        bottom: auto;
+        translate: none;
+    }
+
+    .section > .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+        column-gap: 4rem;
+    }
+
+    .section > .wrap > h2 {
+        position: sticky;
+        top: 2rem;
+        align-self: start;
+    }
+}
+
+@media (max-width: 520px) {
+    .topbar nav a.optional {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .menu.pop {
+        animation: none;
+    }
+}

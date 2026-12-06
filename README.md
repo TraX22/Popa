@@ -14,7 +14,7 @@ launcher that is no longer maintained: the same idea (your programs in a
 popup menu, one keystroke away) rebuilt from scratch for Windows 11. It can
 import your existing Quick Cliq menu.
 
-[Leer en español](README.es.md)
+[Website](https://trax22.github.io/Popa/) · [Leer en español](README.es.md)
 
 - **One file, nothing to install.** `Popa.exe` is about 0.6 MB and needs no
   runtime. The configuration lives next to it.
